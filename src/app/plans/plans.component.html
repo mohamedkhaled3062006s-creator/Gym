@@ -1,0 +1,39 @@
+<div class="page-head">
+  <h1>Plans</h1>
+  <p>The packages a member can subscribe to.</p>
+</div>
+
+<div class="layout">
+  <div class="grid">
+    <p class="empty" *ngIf="plans.length === 0">No plans yet.</p>
+    <div class="rcard" *ngFor="let p of plans">
+      <div class="rcard-top">
+        <div class="tile">{{ p.durationMonths }}</div>
+        <div class="rcard-body">
+          <h3>{{ p.name }}</h3>
+          <p class="meta">{{ p.durationMonths }} month(s)</p>
+        </div>
+      </div>
+      <div class="total">
+        <span>Price</span>
+        <span>{{ p.price }} EGP</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel sticky" *ngIf="isAdmin()">
+    <div class="panel-head">
+      <h3>New plan</h3>
+    </div>
+    <div class="panel-body">
+      <label class="label">Name</label>
+      <input class="field" placeholder="Monthly" [(ngModel)]="name">
+      <label class="label">Price (EGP)</label>
+      <input class="field" type="number" [(ngModel)]="price">
+      <label class="label">Months</label>
+      <input class="field" type="number" [(ngModel)]="durationMonths">
+      <button class="primary" (click)="addPlan()">Add plan</button>
+      <p *ngIf="message" class="error">{{ message }}</p>
+    </div>
+  </div>
+</div>

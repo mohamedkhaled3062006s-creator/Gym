@@ -1,0 +1,35 @@
+<div class="page-head">
+  <h1>Members</h1>
+  <p>Everyone registered in the gym.</p>
+</div>
+
+<div class="layout">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>All members</h2>
+      <span class="chip">{{ members.length }}</span>
+    </div>
+    <p class="empty" *ngIf="members.length === 0">No members yet.</p>
+    <div class="mrow" *ngFor="let m of members">
+      <div class="tile small">{{ (m.fullName || '?').charAt(0) }}</div>
+      <span class="mrow-name">
+        {{ m.fullName }}
+        <span class="meta">{{ m.phone }} &middot; {{ m.email }}</span>
+      </span>
+      <span class="price">#{{ m.id }}</span>
+    </div>
+  </div>
+
+  <div class="panel sticky">
+    <div class="panel-head">
+      <h3>New member</h3>
+    </div>
+    <div class="panel-body">
+      <input class="field" placeholder="Full name" [(ngModel)]="fullName">
+      <input class="field" placeholder="Phone" [(ngModel)]="phone">
+      <input class="field" placeholder="Email" [(ngModel)]="email">
+      <button class="primary" (click)="addMember()">Add member</button>
+      <p *ngIf="message" class="error">{{ message }}</p>
+    </div>
+  </div>
+</div>

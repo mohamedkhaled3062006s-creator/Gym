@@ -1,0 +1,21 @@
+<header class="topbar" *ngIf="authService.isLoggedIn()">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">G</span>
+      <span>Gym</span>
+    </div>
+    <nav class="nav">
+      <button routerLink="/members" routerLinkActive="active">Members</button>
+      <button routerLink="/plans" routerLinkActive="active">Plans</button>
+      <button routerLink="/subscriptions" routerLinkActive="active">Subscriptions</button>
+    </nav>
+    <div class="who">
+      <span class="whoname">{{ authService.getUsername() }}</span>
+      <button class="linkish" (click)="logout()">sign out</button>
+    </div>
+  </div>
+</header>
+
+<main [class.page]="authService.isLoggedIn()">
+  <router-outlet></router-outlet>
+</main>

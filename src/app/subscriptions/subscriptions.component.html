@@ -1,0 +1,41 @@
+<div class="page-head">
+  <h1>Subscriptions</h1>
+  <p>Subscribe a member to a plan. The end date is calculated from the plan.</p>
+</div>
+
+<div class="layout">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>All subscriptions</h2>
+      <span class="chip">{{ subscriptions.length }}</span>
+    </div>
+    <p class="empty" *ngIf="subscriptions.length === 0">No subscriptions yet.</p>
+    <div class="mrow" *ngFor="let s of subscriptions">
+      <span class="mrow-name">
+        {{ s.member.fullName }}
+        <span class="meta">{{ s.plan?.name }} &middot; {{ s.startDate }} &rarr; {{ s.endDate }}</span>
+      </span>
+      <span class="status" [class.active]="s.status === 'ACTIVE'">{{ s.status }}</span>
+    </div>
+  </div>
+
+  <div class="panel sticky">
+    <div class="panel-head">
+      <h3>New subscription</h3>
+    </div>
+    <div class="panel-body">
+      <label class="label">Member</label>
+      <select class="field" [(ngModel)]="memberId">
+        <option [ngValue]="0">Choose a member</option>
+        <option *ngFor="let m of members" [ngValue]="m.id">{{ m.fullName }}</option>
+      </select>
+      <label class="label">Plan</label>
+      <select class="field" [(ngModel)]="planId">
+        <option [ngValue]="0">Choose a plan</option>
+        <option *ngFor="let p of plans" [ngValue]="p.id">{{ p.name }} &middot; {{ p.price }} EGP</option>
+      </select>
+      <button class="primary" (click)="subscribe()">Subscribe</button>
+      <p *ngIf="message" class="error">{{ message }}</p>
+    </div>
+  </div>
+</div>
